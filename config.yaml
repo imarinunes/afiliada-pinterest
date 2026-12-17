@@ -9,7 +9,7 @@ pins_per_day: 5        # máximo permitido: 10
 pins_per_week: 30
 post_hours: [9, 12, 15, 18, 21]
 ai_model: gemini-2.5-flash
-site_base_url: https://SEU-USUARIO.github.io/afiliada-pinterest
+site_base_url: https://imarinunes.github.io/afiliada-pinterest
 
 niches:
   - name: Casa e organização
