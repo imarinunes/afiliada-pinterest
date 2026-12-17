@@ -21,7 +21,7 @@ Toda segunda às 7h, o robô:
 
 ### 2. Pinterest
 - Crie uma **conta comercial** (grátis) em [business.pinterest.com](https://business.pinterest.com).
-- Crie 4 pastas com exatamente estes nomes: **Organização da Casa**, **Cozinha Prática**, **Beleza Barata**, **Ideias de Presente**.
+- Crie 4 pastas com exatamente estes nomes: **Organização da Casa**, **Cozinha Prática**, **Beleza 3B**, **Ideias de Presente**.
 
 ### 3. Chave da IA (grátis)
 - Em [aistudio.google.com](https://aistudio.google.com), clique em **Get API key** e crie uma chave.

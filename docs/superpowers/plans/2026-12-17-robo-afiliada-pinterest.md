@@ -17,7 +17,7 @@
 - Título com **até 100 caracteres**. Descrição com **até 500 caracteres**, terminando exatamente com `link de afiliada`.
 - Proibido no texto: escassez ou urgência falsas ("últimas unidades", "estoque acabando", "corre", "antes que acabe") e preço que não veio da Shopee.
 - Filtro padrão: comissão de pelo menos **15%**, mais de **1.000** vendas, nota de pelo menos **4,5**, preço de **R$ 15 a R$ 150**. Não repetir produto postado nos últimos **60 dias**.
-- Nichos e pastas: Casa e organização → "Organização da Casa"; Cozinha → "Cozinha Prática"; Beleza → "Beleza Barata"; Presentes → "Ideias de Presente".
+- Nichos e pastas: Casa e organização → "Organização da Casa"; Cozinha → "Cozinha Prática"; Beleza → "Beleza 3B"; Presentes → "Ideias de Presente".
 - Imagem do pin: PNG vertical **1000×1500**.
 - Planilha CSV do Pinterest: no máximo **200** linhas.
 - Segredos só nos Secrets do GitHub: `SHOPEE_APP_ID`, `SHOPEE_APP_SECRET`, `GEMINI_API_KEY`. Nada de segredo no repositório, que é público.

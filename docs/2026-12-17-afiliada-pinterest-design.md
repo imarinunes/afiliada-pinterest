@@ -59,7 +59,7 @@ Toda segunda-feira, de manhã:
    - descrição de até 500 caracteres, terminando com o aviso **"link de afiliada"** (regra do CONAR para publicidade);
    - sem inventar preço nem escassez.
 6. **Criar a imagem do pin** no formato vertical 1000×1500: foto do produto, nome curto e faixa de preço, com um visual único e consistente.
-7. **Montar a planilha CSV** no formato do Pinterest, com 4 ou 5 pins por dia agendados em horários variados, cada um na pasta certa (ex.: "Organização da Casa", "Cozinha Prática", "Beleza Barata", "Ideias de Presente").
+7. **Montar a planilha CSV** no formato do Pinterest, com 4 ou 5 pins por dia agendados em horários variados, cada um na pasta certa (ex.: "Organização da Casa", "Cozinha Prática", "Beleza 3B", "Ideias de Presente").
 8. **Avisar a Mariana** com o link da planilha da semana.
 
 O registro do que já foi postado fica guardado junto com o robô, para nunca repetir um produto cedo demais.

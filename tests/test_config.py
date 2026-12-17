@@ -1,7 +1,7 @@
 import pytest
 from robo.config import load_config
 
-BOARDS = {"Organização da Casa", "Cozinha Prática", "Beleza Barata", "Ideias de Presente"}
+BOARDS = {"Organização da Casa", "Cozinha Prática", "Beleza 3B", "Ideias de Presente"}
 
 
 def test_load_config_defaults():
