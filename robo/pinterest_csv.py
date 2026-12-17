@@ -21,12 +21,12 @@ def schedule(n: int, week_start: date, per_day: int, hours: list[int]) -> list[d
             for i in range(n)]
 
 
-def _media_url(base: str, image_file: str) -> str:
-    rel = os.path.relpath(image_file, SITE_DIR).replace(os.sep, "/")
+def _media_url(base: str, image_file: str, site_dir: str) -> str:
+    rel = os.path.relpath(image_file, site_dir).replace(os.sep, "/")
     return base.rstrip("/") + "/" + rel
 
 
-def write_csv(pins: list[Pin], media_base_url: str, path: str) -> None:
+def write_csv(pins: list[Pin], media_base_url: str, path: str, site_dir: str = SITE_DIR) -> None:
     if len(pins) > MAX_ROWS:
         raise ValueError(f"o Pinterest aceita no máximo {MAX_ROWS} pins por planilha")
     for pin in pins:
@@ -36,6 +36,6 @@ def write_csv(pins: list[Pin], media_base_url: str, path: str) -> None:
         w = csv.writer(f)
         w.writerow(HEADER)
         for pin in pins:
-            w.writerow([pin.copy.title, _media_url(media_base_url, pin.image_file), pin.board, "",
+            w.writerow([pin.copy.title, _media_url(media_base_url, pin.image_file, site_dir), pin.board, "",
                         pin.copy.description, pin.product.affiliate_url,
                         pin.publish_at.strftime("%Y-%m-%dT%H:%M:%S"), ""])
