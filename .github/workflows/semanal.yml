@@ -1,0 +1,60 @@
+name: Pins da semana
+
+on:
+  schedule:
+    - cron: "0 10 * * 1"   # segunda, 7h em Brasília
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: pins-da-semana
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar
+        run: pip install -r requirements.txt
+
+      - name: Testes
+        run: python -m pytest -q
+
+      - name: Gerar pins da semana
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m robo.run_weekly
+
+      - name: Guardar imagens e histórico no repositório
+        run: |
+          git config user.name "robo-pins"
+          git config user.email "robo-pins@users.noreply.github.com"
+          git add site data/posted.json
+          git commit -m "pins da semana" || echo "nada novo"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+
+      - name: Avisar por e-mail (issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Pins da semana $(date -d 'next monday' +%d/%m)" --body-file summary.md
