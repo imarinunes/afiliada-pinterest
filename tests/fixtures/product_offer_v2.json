@@ -1,0 +1,8 @@
+{"data": {"productOfferV2": {"nodes": [
+  {"itemId": 111, "productName": "Kit Xícaras Porcelana", "priceMin": "38.39", "commissionRate": "0.33",
+   "sales": 4000, "ratingStar": "4.9", "imageUrl": "https://cf.shopee.com.br/file/a", "productLink": "https://shopee.com.br/product/9/111",
+   "offerLink": "https://s.shopee.com.br/AbC111", "shopName": "Loja A"},
+  {"itemId": 222, "productName": "Alvejante Calisul", "priceMin": "39.9", "commissionRate": "0.23",
+   "sales": 9000, "ratingStar": "", "imageUrl": "https://cf.shopee.com.br/file/b", "productLink": "https://shopee.com.br/product/9/222",
+   "offerLink": "https://shope.ee/Xyz222", "shopName": "Loja B"}
+], "pageInfo": {"page": 1, "limit": 50, "hasNextPage": false}}}}
