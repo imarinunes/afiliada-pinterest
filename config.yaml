@@ -1,0 +1,26 @@
+# Configuração do robô. Mude aqui sem mexer no código.
+min_commission: 0.15   # 15%
+min_sales: 1000
+min_rating: 4.5
+min_price: 15
+max_price: 150
+repeat_days: 60        # não repetir produto antes disso
+pins_per_day: 5        # máximo permitido: 10
+pins_per_week: 30
+post_hours: [9, 12, 15, 18, 21]
+ai_model: gemini-2.5-flash
+site_base_url: https://SEU-USUARIO.github.io/afiliada-pinterest
+
+niches:
+  - name: Casa e organização
+    board: Organização da Casa
+    keywords: [organizador, organização casa, cesto organizador, porta objetos]
+  - name: Cozinha
+    board: Cozinha Prática
+    keywords: [utensílios cozinha, potes herméticos, organizador cozinha, xícaras]
+  - name: Beleza
+    board: Beleza Barata
+    keywords: [skincare, maquiagem, cuidados cabelo, body splash]
+  - name: Presentes
+    board: Ideias de Presente
+    keywords: [presente criativo, kit presente, presente feminino, presente amigo secreto]
