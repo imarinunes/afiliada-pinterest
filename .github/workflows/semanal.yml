@@ -46,6 +46,7 @@ jobs:
           git config user.email "robo-pins@users.noreply.github.com"
           git add site data/posted.json
           git commit -m "pins da semana" || echo "nada novo"
+          git pull --rebase
           git push
 
       - uses: actions/configure-pages@v5

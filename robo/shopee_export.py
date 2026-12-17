@@ -21,7 +21,7 @@ COLUMN_RULES = [
     ("rating", lambda h: "avalia" in h or "nota" in h or "rating" in h),
     ("item_id", lambda h: re.search(r"\bid\b", h) is not None),
 ]
-REQUIRED = ("affiliate_url", "name", "commission")
+REQUIRED = ("affiliate_url", "name", "commission", "price", "image_url")
 
 
 def guess_column_map(headers: list[str]) -> dict[str, str]:
@@ -34,7 +34,8 @@ def guess_column_map(headers: list[str]) -> dict[str, str]:
                 break
     missing = [f for f in REQUIRED if f not in mapping]
     if missing:
-        names = {"affiliate_url": "link de afiliada", "name": "nome", "commission": "comissão"}
+        names = {"affiliate_url": "link de afiliada", "name": "nome", "commission": "comissão",
+                 "price": "preço", "image_url": "imagem"}
         raise ValueError("colunas não encontradas no arquivo: " + ", ".join(names[m] for m in missing))
     return mapping
 
@@ -65,12 +66,12 @@ def load_export(path: str, column_map: dict[str, str] | None = None) -> list[Pro
         cmap = column_map or guess_column_map(reader.fieldnames or [])
         get = lambda row, field: (row.get(cmap.get(field, ""), "") or "").strip()
         products = []
-        for i, row in enumerate(reader):
+        for row in reader:
             link = get(row, "affiliate_url")
             if not link:
                 continue
             products.append(Product(
-                item_id=get(row, "item_id") or get(row, "product_url") or f"linha-{i}",
+                item_id=get(row, "item_id") or get(row, "product_url") or link,
                 name=get(row, "name"), price=_number(get(row, "price")),
                 commission=parse_percent(get(row, "commission")),
                 sales=parse_sales(get(row, "sales")), rating=_number(get(row, "rating")),

@@ -24,6 +24,7 @@ class Summary:
     skipped_no_image: int
     skipped_no_link: int
     csv_url: str
+    approved: int = 0
 
 
 def next_monday(today: date) -> date:
@@ -82,7 +83,8 @@ def run(cfg: Config, source, copywriter, today: date, out_dir: str, history_path
     offers = source.offers(cfg)  # erro aqui sobe sem tocar no histórico
     if not offers:
         raise RuntimeError("nenhuma oferta encontrada")
-    chosen = select_products(offers, cfg, recently_posted(history, today, cfg.repeat_days))
+    # lista inteira em ordem de prioridade: quem for pulado é reposto pelo próximo
+    ranked = select_products(offers, cfg, recently_posted(history, today, cfg.repeat_days), limit=len(offers))
 
     week_start = next_monday(today)
     week_dir = os.path.join(out_dir, f"semana-{week_start.isoformat()}")
@@ -91,15 +93,22 @@ def run(cfg: Config, source, copywriter, today: date, out_dir: str, history_path
 
     ready: list[tuple[Product, object, str]] = []
     no_image = no_link = 0
-    for p in chosen:
+    for p in ranked:
+        if len(ready) >= cfg.pins_per_week:
+            break
         p.affiliate_url = source.link(p)
         if not is_affiliate_link(p.affiliate_url):
             no_link += 1
             continue
+        try:
+            photo = image_fetcher(p.image_url)  # imagem antes da IA: não gasta cota à toa
+        except ImageUnavailable:
+            no_image += 1
+            continue
         copy = copywriter.write(p, p.niche)
         image_file = os.path.join(week_dir, f"pin-{len(ready) + 1:02d}.png")
         try:
-            render_pin(image_fetcher(p.image_url), copy.title, p.price, image_file)
+            render_pin(photo, copy.title, p.price, image_file)
         except ImageUnavailable:
             no_image += 1
             continue
@@ -114,7 +123,8 @@ def run(cfg: Config, source, copywriter, today: date, out_dir: str, history_path
         history[pin.product.item_id] = today
     save_history(history_path, history)
     return Summary(week_start, len(pins), no_image, no_link,
-                   f"{cfg.site_base_url.rstrip('/')}/semana-{week_start.isoformat()}/pins.csv")
+                   f"{cfg.site_base_url.rstrip('/')}/semana-{week_start.isoformat()}/pins.csv",
+                   approved=len(ranked))
 
 
 def summary_markdown(s: Summary, source_name: str) -> str:
@@ -129,7 +139,7 @@ def summary_markdown(s: Summary, source_name: str) -> str:
     ]
     if s.skipped_no_image or s.skipped_no_link:
         lines += ["", f"Pulados: {s.skipped_no_image} sem imagem, {s.skipped_no_link} sem link de afiliada."]
-    if s.pins < 30:
+    if s.approved < 30:
         lines += ["", "Poucos produtos passaram no filtro esta semana; não afrouxei as regras."]
     return "\n".join(lines) + "\n"
 
@@ -139,12 +149,16 @@ def _copywriter(cfg: Config) -> Copywriter:
     client = None
     if key:
         from openai import OpenAI
-        client = OpenAI(api_key=key, base_url=GEMINI_BASE_URL)
-    return Copywriter(client, cfg.ai_model)  # sem chave: usa o texto padrão
+        client = OpenAI(api_key=key, base_url=GEMINI_BASE_URL, timeout=30, max_retries=1)
+    # sem chave: usa o texto padrão, sem pausas
+    return Copywriter(client, cfg.ai_model, pause=6.0 if client else 0)
 
 
 def main() -> int:
     cfg = load_config("config.yaml")
+    if "SEU-USUARIO" in cfg.site_base_url:
+        print("Troque SEU-USUARIO pelo seu usuário do GitHub em config.yaml (site_base_url).", file=sys.stderr)
+        return 1
     if os.environ.get("SHOPEE_APP_ID"):
         source = ApiSource(ShopeeClient(os.environ["SHOPEE_APP_ID"], os.environ["SHOPEE_APP_SECRET"]))
         source_name = "Open API da Shopee"

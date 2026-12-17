@@ -15,7 +15,9 @@ def score(p: Product) -> float:
     return p.commission * math.log10(p.sales + 1)
 
 
-def select_products(products: list[Product], cfg: Config, exclude: set[str]) -> list[Product]:
+def select_products(products: list[Product], cfg: Config, exclude: set[str],
+                    limit: int | None = None) -> list[Product]:
+    limit = cfg.pins_per_week if limit is None else limit
     seen: set[str] = set()
     by_niche: dict[str, list[Product]] = {}
     for p in products:
@@ -25,8 +27,8 @@ def select_products(products: list[Product], cfg: Config, exclude: set[str]) -> 
         by_niche.setdefault(p.niche, []).append(p)
     queues = [sorted(ps, key=score, reverse=True) for ps in by_niche.values()]
     chosen: list[Product] = []
-    while len(chosen) < cfg.pins_per_week and any(queues):
+    while len(chosen) < limit and any(queues):
         for q in queues:
-            if q and len(chosen) < cfg.pins_per_week:
+            if q and len(chosen) < limit:
                 chosen.append(q.pop(0))
     return chosen
